@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_blue">#0066FF</color>
+    <color name="brand_blue_light">#E6F2FF</color>
+    <color name="light_gray_bg">#F8F9FB</color>
+    <color name="border_gray">#E8ECF4</color>
+    <color name="text_main">#1E232C</color>
+    <color name="text_hint">#8391A1</color>
+    <color name="received_msg_bg">#F1F4F7</color>
+</resources>
