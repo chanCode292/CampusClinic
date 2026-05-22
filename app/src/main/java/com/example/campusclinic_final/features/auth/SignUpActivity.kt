@@ -8,7 +8,11 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.campusclinic_final.CampusClinicApp
 import com.example.campusclinic_final.R
+import kotlinx.coroutines.launch
+import java.util.UUID
 
 class SignUpActivity : AppCompatActivity() {
 
@@ -34,7 +38,7 @@ class SignUpActivity : AppCompatActivity() {
             } else if (userPass != userConfirmPass) {
                 Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show()
             } else {
-                // Save user to SharedPreferences
+                // 1. Save locally (SharedPreferences)
                 val sharedPref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
                 val editor = sharedPref.edit()
                 editor.putString("email", userEmail)
@@ -42,10 +46,22 @@ class SignUpActivity : AppCompatActivity() {
                 editor.putString("name", userName)
                 editor.apply()
 
-                Toast.makeText(this, "Registration successful", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
-                finish()
+                // 2. Save Online (Firestore)
+                val firestoreManager = (application as CampusClinicApp).firestoreManager
+                val userId = UUID.randomUUID().toString() // Generate a temporary ID
+
+                lifecycleScope.launch {
+                    val success = firestoreManager.saveUserOnline(userId, userName, userEmail)
+                    if (success) {
+                        Toast.makeText(this@SignUpActivity, "Registration successful & Synced Online", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this@SignUpActivity, "Registered locally, but Online sync failed (Check your google-services.json)", Toast.LENGTH_LONG).show()
+                    }
+
+                    val intent = Intent(this@SignUpActivity, LoginActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
             }
         }
 

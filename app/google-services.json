@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "742974226645",
+    "project_id": "campusclinic-ab359",
+    "storage_bucket": "campusclinic-ab359.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742974226645:android:aed4e76c34382cce87625c",
+        "android_client_info": {
+          "package_name": "com.example.campusclinic_final"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCya-Kb9qVRlcRgv0SIrlVCTiE1EKEfvwE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

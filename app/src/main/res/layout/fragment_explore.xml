@@ -142,7 +142,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="160dp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/hospital_1" />
+                        android:src="@drawable/hospital_32" />
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -151,14 +151,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="St. Luke's Medical Center"
+                            android:text="CIT Clinic"
                             android:textColor="@color/text_main"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Rizal Dr, Taguig, 1634 Metro Manila"
+                            android:text="Rizal Dr, Cebu, 1634 CIT Cebu"
                             android:textColor="@color/text_hint"
                             android:textSize="12sp"
                             android:layout_marginTop="4dp" />

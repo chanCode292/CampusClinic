@@ -10,6 +10,10 @@ class CampusClinicApp : Application() {
         getSharedPreferences("UserPrefs", Context.MODE_PRIVATE) 
     }
 
+    val firestoreManager by lazy {
+        com.example.campusclinic_final.data.FirestoreManager()
+    }
+
     companion object {
         lateinit var app: CampusClinicApp
             private set
